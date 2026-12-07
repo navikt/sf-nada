@@ -30,7 +30,7 @@ application {
 dependencies {
     implementation platform('com.google.cloud:libraries-bom:26.94.0')
     implementation 'com.google.cloud:google-cloud-bigquery'
-    implementation 'io.grpc:grpc-netty-shaded:1.85.1'
+    implementation 'io.grpc:grpc-netty-shaded:1.86.0'
 
     implementation "com.google.guava:guava:33.8.0-jre" // Transitive dependency for io.grpc:grpc-netty-shaded:1.85.1
     implementation "com.fasterxml.jackson.core:jackson-databind:2.23.0" // Transient bigquery
