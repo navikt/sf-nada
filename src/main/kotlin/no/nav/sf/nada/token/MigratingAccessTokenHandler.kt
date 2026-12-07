@@ -3,7 +3,7 @@ package no.nav.sf.nada.token
 import mu.KotlinLogging
 
 class MigratingAccessTokenHandler(
-    val new: NewAccessTokenHandler,
+    val new: DefaultAccessTokenHandler,
 ) : AccessTokenHandler {
     private val log = KotlinLogging.logger {}
 

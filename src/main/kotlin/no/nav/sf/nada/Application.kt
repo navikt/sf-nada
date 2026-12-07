@@ -8,8 +8,8 @@ import no.nav.sf.nada.bulk.BulkOperation
 import no.nav.sf.nada.gui.Gui
 import no.nav.sf.nada.token.AccessTokenHandler
 import no.nav.sf.nada.token.AccessTokenHandlerLegacy
+import no.nav.sf.nada.token.DefaultAccessTokenHandler
 import no.nav.sf.nada.token.MigratingAccessTokenHandler
-import no.nav.sf.nada.token.NewAccessTokenHandler
 import org.http4k.core.HttpHandler
 import org.http4k.core.Method
 import org.http4k.core.Response
@@ -31,7 +31,7 @@ private val resetRangeStop = LocalTime.parse("01:29:00")
 private val log = KotlinLogging.logger { }
 
 class Application {
-    val accessTokenHandler: AccessTokenHandler = NewAccessTokenHandler()
+    val accessTokenHandler: AccessTokenHandler = DefaultAccessTokenHandler()
 
     val projectId = env(env_GCP_TEAM_PROJECT_ID)
 
@@ -167,17 +167,17 @@ private val testAccessHandlerOld: HttpHandler = {
 }
 
 private val testAccessHandlerNew: HttpHandler = {
-    val newAccessTokenHandler = NewAccessTokenHandler()
-    Response(OK).body("$currentTimeStamp\nTest access (new) successful: " + newAccessTokenHandler.testAccess())
+    val defaultAccessTokenHandler = DefaultAccessTokenHandler()
+    Response(OK).body("$currentTimeStamp\nTest access (new) successful: " + defaultAccessTokenHandler.testAccess())
 }
 
 private val testAccessHandlerValidation: HttpHandler = {
-    val newAccessTokenHandlerAgainstValidation = NewAccessTokenHandler(sfClientId = env(secret_SF_VALIDATION_CLIENT_ID))
-    Response(OK).body("$currentTimeStamp\nTest access (validation) successful: " + newAccessTokenHandlerAgainstValidation.testAccess())
+    val defaultAccessTokenHandlerAgainstValidation = DefaultAccessTokenHandler(sfClientId = env(secret_SF_VALIDATION_CLIENT_ID))
+    Response(OK).body("$currentTimeStamp\nTest access (validation) successful: " + defaultAccessTokenHandlerAgainstValidation.testAccess())
 }
 
 private val testAccessHandlerMigration: HttpHandler = {
     val migrationTokenHandler =
-        MigratingAccessTokenHandler(new = NewAccessTokenHandler())
+        MigratingAccessTokenHandler(new = DefaultAccessTokenHandler())
     Response(OK).body("$currentTimeStamp\nTest access (migration) result: " + migrationTokenHandler.testAccess())
 }

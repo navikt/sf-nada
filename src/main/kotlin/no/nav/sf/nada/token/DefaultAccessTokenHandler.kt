@@ -27,7 +27,7 @@ import java.util.Base64
  *
  * Key alias set to "jwt". Assumption for certificates created through keytool, see https://github.com/navikt/sf-keytool
  */
-class NewAccessTokenHandler(
+class DefaultAccessTokenHandler(
     private val sfTokenHost: String = env(config_SF_TOKEN_HOST),
     private val sfUsername: String = env(secret_SF_JWT_USERNAME),
     private val sfClientId: String = env(secret_SF_JWT_CLIENT_ID),
