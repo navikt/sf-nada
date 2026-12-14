@@ -28,7 +28,7 @@ application {
 }
 
 dependencies {
-    implementation platform('com.google.cloud:libraries-bom:26.94.0')
+    implementation platform('com.google.cloud:libraries-bom:26.95.0')
     implementation 'com.google.cloud:google-cloud-bigquery'
     implementation 'io.grpc:grpc-netty-shaded:1.86.0'
 
